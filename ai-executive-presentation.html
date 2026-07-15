@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Executive Presentation - AI, Models, Banking Innovation, and Delivery Skills</title>
+    <style>
+      :root {
+        --navy: #0f172a;
+        --blue: #2563eb;
+        --teal: #14b8a6;
+        --slate: #475569;
+        --light: #f8fafc;
+        --card: #ffffff;
+        --accent: #0ea5e9;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+        color: var(--navy);
+      }
+
+      .deck {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .controls button {
+        border: none;
+        background: var(--navy);
+        color: white;
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .controls .counter {
+        color: var(--slate);
+        font-weight: 600;
+      }
+
+      .slide {
+        display: none;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+        border-radius: 24px;
+        padding: 36px 42px;
+        min-height: 720px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+        border: 1px solid #e2e8f0;
+      }
+
+      .slide.active { display: block; }
+
+      .slide-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #dbeafe;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.8rem;
+      }
+
+      h1, h2, h3 { margin-top: 0; }
+      h1 { font-size: 2.2rem; margin-bottom: 8px; }
+      h2 { font-size: 1.45rem; margin-bottom: 10px; }
+      p, li { line-height: 1.65; font-size: 1.02rem; }
+
+      .hero {
+        background: linear-gradient(120deg, var(--navy), var(--blue));
+        color: white;
+      }
+
+      .hero p { font-size: 1.1rem; max-width: 860px; }
+
+      .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .pill {
+        display: inline-block;
+        background: rgba(255,255,255,0.16);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .slide-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+      }
+
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        color: var(--navy);
+      }
+
+      .metric {
+        display: inline-block;
+        margin: 8px 8px 0 0;
+        padding: 10px 12px;
+        background: linear-gradient(120deg, #eff6ff, #f8fbff);
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+
+      th, td {
+        border: 1px solid #e2e8f0;
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th { background: #eff6ff; }
+
+      ul { padding-left: 20px; }
+
+      .footer {
+        margin-top: 24px;
+        color: var(--slate);
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .content-grid { grid-template-columns: 1fr; }
+        .slide { min-height: auto; padding: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <div class="controls">
+        <button onclick="prevSlide()">← Previous</button>
+        <div class="counter" id="counter">1 / 8</div>
+        <button onclick="nextSlide()">Next →</button>
+      </div>
+
+      <section class="slide active hero">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Executive Presentation</div>
+            <h1>AI for Banking: Strategic Overview</h1>
+          </div>
+          <div class="eyebrow">Slide 1</div>
+        </div>
+        <div class="slide-body">
+          <div class="card">
+            <p>
+              Artificial Intelligence is becoming a core enabler for banking transformation by improving decision-making,
+              strengthening risk controls, personalizing customer experience, and driving measurable return on investment.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Robust Banking Systems</span>
+              <span class="pill">AI Governance</span>
+              <span class="pill">ROI Focus</span>
+              <span class="pill">Enterprise Delivery</span>
+            </div>
+          </div>
+          <div class="content-grid">
+            <div class="card">
+              <h3>Why it matters</h3>
+              <ul>
+                <li>Fraud losses remain a major cost driver across global banking.</li>
+                <li>AI improves underwriting, service quality, and customer experience.</li>
+                <li>Responsible AI creates more resilient operations and better control.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Key facts</h3>
+              <div class="metric">$200B+ annual fraud losses globally</div>
+              <div class="metric">Up to 30% lower servicing costs with automation</div>
+              <div class="metric">Faster credit decisions and improved customer experience</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Business Value</div>
+            <h2>Why AI Matters in Banking</h2>
+          </div>
+          <div class="eyebrow">Slide 2</div>
+        </div>
+        <div class="slide-body">
+          <div class="content-grid">
+            <div class="card">
+              <h3>Core use cases</h3>
+              <ul>
+                <li>Fraud detection and anomaly prevention with real-time behavioral signals</li>
+                <li>Credit risk scoring and underwriting support using predictive analytics</li>
+                <li>Customer service automation through intelligent virtual assistants</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Business impact</h3>
+              <ul>
+                <li>Regulatory compliance and document intelligence for KYC and onboarding</li>
+                <li>Operational efficiency and cost reduction through workflow automation</li>
+                <li>Faster response times for customers and employees with AI copilots</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Models</div>
+            <h2>Core AI Modalities and Popular Models</h2>
+          </div>
+          <div class="eyebrow">Slide 3</div>
+        </div>
+        <div class="slide-body">
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>AI Modal</th>
+                  <th>Popular Models</th>
+                  <th>Key Banking Use Cases</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Large Language Models</td>
+                  <td>GPT-4, Claude, Gemini, Llama</td>
+                  <td>Banking copilots, policy search, customer support, contract analysis</td>
+                </tr>
+                <tr>
+                  <td>Computer Vision</td>
+                  <td>YOLO, ResNet, Vision Transformers</td>
+                  <td>Cheque scanning, ID verification, fraud image analysis, document OCR</td>
+                </tr>
+                <tr>
+                  <td>Predictive Analytics</td>
+                  <td>XGBoost, LightGBM, CatBoost, Random Forest</td>
+                  <td>Credit scoring, churn prediction, default risk analysis, portfolio monitoring</td>
+                </tr>
+                <tr>
+                  <td>Recommendation Systems</td>
+                  <td>Collaborative filtering, deep learning rankers</td>
+                  <td>Next-best product, personalized offers, cross-sell and retention strategies</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Model impact</h3>
+            <div class="metric">LLMs reduce manual handling time by 40%+</div>
+            <div class="metric">Vision models improve onboarding speed and accuracy</div>
+            <div class="metric">Predictive models strengthen credit and risk decisions</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Technology Stack</div>
+            <h2>Tools and Technologies Used in AI Initiatives</h2>
+          </div>
+          <div class="eyebrow">Slide 4</div>
+        </div>
+        <div class="slide-body">
+          <div class="content-grid">
+            <div class="card">
+              <h3>Platform layer</h3>
+              <ul>
+                <li>Azure OpenAI Service and Azure AI Foundry for enterprise-grade AI applications</li>
+                <li>Microsoft Fabric and Power BI for analytics, dashboards, and executive reporting</li>
+                <li>Azure Machine Learning for model training, deployment, and lifecycle governance</li>
+                <li>Databricks and Spark for large-scale data engineering and feature pipelines</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Delivery layer</h3>
+              <ul>
+                <li>Python, R, SQL, and Jupyter for experimentation and rapid prototyping</li>
+                <li>GitHub, DevOps, and CI/CD for controlled release and quality assurance</li>
+                <li>Azure Key Vault, Entra ID, and RBAC for secure access and governance</li>
+                <li>OpenAPI and event-driven integrations for enterprise connectivity and scale</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Resilience</div>
+            <h2>How AI Makes Banking More Robust</h2>
+          </div>
+          <div class="eyebrow">Slide 5</div>
+        </div>
+        <div class="slide-body">
+          <div class="content-grid">
+            <div class="card">
+              <h3>Risk and control</h3>
+              <ul>
+                <li>Improves fraud detection accuracy and reduces false positives through continuous learning</li>
+                <li>Enables real-time risk monitoring and alerting across transactions and channels</li>
+                <li>Strengthens customer experience with intelligent digital channels and proactive support</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Operational resilience</h3>
+              <ul>
+                <li>Supports compliance through better document understanding, policy extraction, and auditability</li>
+                <li>Reduces manual effort and accelerates turnaround times for service and operations teams</li>
+                <li>Improves operational resilience and control using governed, monitored AI workflows</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">ROI</div>
+            <h2>Return on Investment Levers</h2>
+          </div>
+          <div class="eyebrow">Slide 6</div>
+        </div>
+        <div class="slide-body">
+          <div class="content-grid">
+            <div class="card">
+              <h3>Value drivers</h3>
+              <ul>
+                <li>Lower operational cost through automation of repetitive knowledge and service tasks</li>
+                <li>Higher conversion rates with personalized offers and better next-best-action decisions</li>
+                <li>Reduced losses from fraud and bad loans through earlier risk detection</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Business outcomes</h3>
+              <ul>
+                <li>Shorter cycle times for underwriting, onboarding, and service requests</li>
+                <li>Better customer retention and satisfaction through timely, contextual engagement</li>
+                <li>Improved productivity across business and technology teams with scalable AI practices</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="metric">ROI improves when AI is tied to measurable business KPIs</div>
+            <div class="metric">High-value use cases often deliver payback in 6–18 months</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Capability</div>
+            <h2>Key Skillsets for an AI Delivery Portfolio</h2>
+          </div>
+          <div class="eyebrow">Slide 7</div>
+        </div>
+        <div class="slide-body">
+          <div class="content-grid">
+            <div class="card">
+              <h3>Business and data capability</h3>
+              <ul>
+                <li>AI/ML strategy and business case development tied to banking outcomes</li>
+                <li>Data engineering and data governance to ensure trust, quality, and compliance</li>
+                <li>Prompt engineering and LLM application design for safe enterprise copilots</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Delivery and governance capability</h3>
+              <ul>
+                <li>MLOps, model monitoring, and deployment automation for reliable operations</li>
+                <li>Cloud architecture and cybersecurity awareness for secure delivery</li>
+                <li>API integration, solution design, and enterprise delivery across functions</li>
+                <li>Stakeholder management, change leadership, and governance discipline</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer">
+            Prepared for executive presentation use in a banking AI transformation context.
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">Closing Message</div>
+            <h2>Executive Takeaway</h2>
+          </div>
+          <div class="eyebrow">Slide 8</div>
+        </div>
+        <div class="slide-body">
+          <div class="card">
+            <p>
+              AI is no longer a future capability for banking; it is a present-day business lever. When guided by strong
+              governance, secure architecture, clear value metrics, and the right delivery talent, it can materially improve
+              resilience, customer experience, and profitability.
+            </p>
+            <ul>
+              <li>Focus on high-impact use cases that connect directly to revenue, risk, and efficiency.</li>
+              <li>Build scalable platforms and operating models rather than isolated experiments.</li>
+              <li>Treat responsible AI, data quality, and change leadership as core delivery requirements.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="metric">Banking AI should be practical, governable, and measurable</div>
+            <div class="metric">The strongest programs combine technology, data, and change leadership</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      let currentSlide = 0;
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+        currentSlide = index;
+        counter.textContent = `${index + 1} / ${slides.length}`;
+      }
+
+      function nextSlide() {
+        showSlide((currentSlide + 1) % slides.length);
+      }
+
+      function prevSlide() {
+        showSlide((currentSlide - 1 + slides.length) % slides.length);
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') nextSlide();
+        if (event.key === 'ArrowLeft') prevSlide();
+      });
+
+      showSlide(0);
+    </script>
+  </body>
+</html>
