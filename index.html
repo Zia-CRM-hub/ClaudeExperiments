@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banking & Mortgage Hub</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #0f1b2e;
+        --panel-2: #14263d;
+        --text: #f8fbff;
+        --muted: #8fa1bb;
+        --accent: #2dd4bf;
+        --accent-2: #60a5fa;
+        --danger: #fb7185;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #07111f, #10233d);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(15, 27, 46, 0.95);
+        padding: 16px 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.08);
+        margin-bottom: 16px;
+      }
+
+      .brand h1 { margin: 0; font-size: 1.2rem; }
+      .brand p { margin: 4px 0 0; color: var(--muted); }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .nav button {
+        border: 0;
+        background: rgba(255,255,255,0.08);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .nav button.active {
+        background: linear-gradient(120deg, var(--accent), var(--accent-2));
+        color: #062132;
+        font-weight: 700;
+      }
+
+      .panel {
+        background: linear-gradient(135deg, var(--panel), var(--panel-2));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 16px 35px rgba(0,0,0,0.25);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 16px;
+      }
+
+      .hero-card {
+        background: linear-gradient(120deg, rgba(45,212,191,0.22), rgba(96,165,250,0.18));
+        border-radius: 18px;
+        padding: 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .stats-grid, .grid-2, .grid-3 {
+        display: grid;
+        gap: 12px;
+      }
+
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+      .stat {
+        background: rgba(255,255,255,0.05);
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .stat .label { color: var(--muted); font-size: 0.85rem; }
+      .stat .value { font-size: 1.1rem; font-weight: 700; margin-top: 4px; }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 0.95rem; }
+      input, select, textarea, button {
+        font: inherit;
+      }
+
+      input, select, textarea {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: var(--text);
+      }
+
+      button.primary {
+        background: linear-gradient(120deg, var(--accent), var(--accent-2));
+        color: #06131f;
+        border: 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(45,212,191,0.14);
+        color: var(--accent);
+        font-size: 0.84rem;
+        margin: 4px 6px 0 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .list { padding-left: 18px; }
+      .muted { color: var(--muted); }
+      .success { color: var(--accent); }
+      .warning { color: #fbbf24; }
+      .danger { color: var(--danger); }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; }
+        .stats-grid, .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Banking & Mortgage Hub</h1>
+          <p>Customer onboarding, digital banking, and mortgage journey in one place.</p>
+        </div>
+        <div class="pill">Fully local • No server required</div>
+      </header>
+
+      <nav class="nav">
+        <button class="active" data-target="dashboard">Dashboard</button>
+        <button data-target="onboarding">Customer Onboarding</button>
+        <button data-target="mortgage">Mortgage Studio</button>
+        <button data-target="accounts">Accounts & Transactions</button>
+        <button data-target="documents">Documents & Approvals</button>
+      </nav>
+
+      <section id="dashboard" class="panel hero">
+        <div class="hero-card">
+          <h2>Executive view</h2>
+          <p class="muted">A streamlined bank and mortgage operating center for onboarding, servicing, lending, and customer engagement.</p>
+          <div id="heroSummary" class="pill"></div>
+          <div id="heroBadges" style="margin-top: 10px;"></div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <section id="onboarding" class="panel">
+        <h2>Customer onboarding</h2>
+        <p class="muted">Capture the key details for retail banking and mortgage applications in one guided experience.</p>
+        <form id="onboardingForm" class="form-grid">
+          <label>Full name<input name="name" required /></label>
+          <label>Email<input name="email" required type="email" /></label>
+          <label>City<select name="city"><option>Dubai</option><option>Abu Dhabi</option><option>Riyadh</option><option>Doha</option></select></label>
+          <label>Account type<select name="accountType"><option>Current</option><option>Premium</option><option>Business</option></select></label>
+          <label>Annual income<input name="income" required type="number" /></label>
+          <label>Mortgage purpose<select name="purpose"><option>First home</option><option>Refinance</option><option>Investment</option></select></label>
+          <label style="grid-column: 1 / -1;">Customer notes<textarea name="notes" rows="3"></textarea></label>
+          <div style="grid-column: 1 / -1;"><button class="primary" type="submit">Create onboarding record</button></div>
+        </form>
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="card" id="customerList"></div>
+          <div class="card" id="riskPanel"></div>
+        </div>
+      </section>
+
+      <section id="mortgage" class="panel">
+        <h2>Mortgage studio</h2>
+        <p class="muted">Estimate affordability, compare payment options, and prepare a pre-approval view quickly.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="form-grid">
+              <label>Property value<input id="propertyValue" type="number" value="600000" /></label>
+              <label>Loan amount<input id="loanAmount" type="number" value="480000" /></label>
+              <label>Interest rate (%)<input id="interestRate" type="number" step="0.01" value="4.25" /></label>
+              <label>Term (years)<input id="termYears" type="number" value="25" /></label>
+            </div>
+            <button class="primary" style="margin-top: 10px;" id="calculateBtn">Calculate mortgage</button>
+          </div>
+          <div class="card" id="mortgageResult"></div>
+        </div>
+      </section>
+
+      <section id="accounts" class="panel">
+        <h2>Accounts & transactions</h2>
+        <div class="grid-2">
+          <div class="card" id="accountsPanel"></div>
+          <div class="card" id="transactionsPanel"></div>
+        </div>
+      </section>
+
+      <section id="documents" class="panel">
+        <h2>Documents & approvals</h2>
+        <div class="grid-2">
+          <div class="card" id="documentPanel"></div>
+          <div class="card" id="approvalPanel"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
